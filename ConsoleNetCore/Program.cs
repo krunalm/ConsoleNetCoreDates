@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 
 namespace ConsoleNetCore
@@ -10,19 +10,21 @@ namespace ConsoleNetCore
             var stopwatch = new Stopwatch();
             stopwatch.Start();
 
-            var dt = DateTime.Now.Date;
-            var nextDt = DateTime.Now;
+            var dates = DateCalculator.GetFutureDates(DateTime.Now, intervalDays: 4, count: 14);
 
-            for (int i = 1; i <= 14; i++)
+            foreach (var date in dates)
             {
-                nextDt = dt.AddDays(4 * i);
-                Console.WriteLine(nextDt);
+                Console.WriteLine(date);
             }
 
             stopwatch.Stop();
 
             Console.WriteLine(Environment.NewLine + $"Elapsed Time(ms):{stopwatch.ElapsedMilliseconds}");
-            Console.ReadLine();
+
+            if (Debugger.IsAttached)
+            {
+                Console.ReadLine();
+            }
         }
     }
 }
