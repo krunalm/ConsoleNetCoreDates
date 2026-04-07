@@ -11,11 +11,10 @@ namespace ConsoleNetCore
             stopwatch.Start();
 
             var dt = DateTime.Now.Date;
-            var nextDt = DateTime.Now;
 
             for (int i = 1; i <= 14; i++)
             {
-                nextDt = dt.AddDays(4 * i);
+                var nextDt = dt.AddDays(4 * i);
                 Console.WriteLine(nextDt);
             }
 
